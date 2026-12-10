@@ -7,13 +7,36 @@ import (
 	"crypto/rsa"
 	"crypto/x509"
 	"crypto/x509/pkix"
+	"encoding/asn1"
 	"encoding/pem"
 	"math/big"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/sirosfoundation/go-cryptoutil/pkcs11pool"
 )
+
+func TestPKCS11RawECDSASignatureStartingWithSequenceTag(t *testing.T) {
+	raw := make([]byte, 64)
+	raw[0] = 0x30
+	raw[63] = 1
+
+	der, err := pkcs11pool.RawSigToASN1ForCurve(raw, elliptic.P256())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var signature struct{ R, S *big.Int }
+	rest, err := asn1.Unmarshal(der, &signature)
+	if err != nil || len(rest) != 0 || signature.R == nil || signature.S == nil {
+		t.Fatalf("invalid DER signature: rest=%x, err=%v", rest, err)
+	}
+	if signature.R.Cmp(new(big.Int).SetBytes(raw[:32])) != 0 ||
+		signature.S.Cmp(new(big.Int).SetBytes(raw[32:])) != 0 {
+		t.Fatalf("encoded signature does not match raw r and s")
+	}
+}
 
 func TestDropXSIType(t *testing.T) {
 	input := `<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"

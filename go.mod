@@ -7,8 +7,8 @@ require (
 	github.com/antchfx/xpath v1.3.6
 	github.com/beevik/etree v1.6.0
 	github.com/russellhaering/goxmldsig v1.5.0
-	github.com/sirosfoundation/go-cryptoutil v0.5.0
-	github.com/sirosfoundation/go-cryptoutil/pkcs11pool v0.1.0
+	github.com/sirosfoundation/go-cryptoutil v0.9.1
+	github.com/sirosfoundation/go-cryptoutil/pkcs11pool v0.9.1
 	gopkg.in/yaml.v3 v3.0.1
 )
 
@@ -24,7 +24,5 @@ require (
 	golang.org/x/net v0.55.0 // indirect
 	golang.org/x/text v0.38.0 // indirect
 )
-
-replace vc => github.com/SUNET/vc v0.4.3
 
 replace github.com/russellhaering/goxmldsig => github.com/sirosfoundation/goxmldsig v1.6.0-siros2
